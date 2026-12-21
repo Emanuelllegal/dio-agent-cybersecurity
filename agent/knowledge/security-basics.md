@@ -12,8 +12,8 @@ Uma ameaça representa algo que pode explorar vulnerabilidades
 
 Risco é a combinação entre:
 
- - probabilidade;
- - Impacto
+ - Probabilidade de uma ameaça explorar uma vulnerabilidade;
+ - Impacto de uma ameaça explorar uma vulnerabilidade.
 
 ## Princípios de segurança
 
@@ -32,7 +32,7 @@ Garantir que sistemas continuem funcionando
 ## Boas práticas
 
  - Manter sistemas atualizados;
- - Ultilizar altentificação forte;
+ - Utilizar autentificação forte;
  - Aplicar menor privilégio;
  - Monitorar eventos;
  - Realizar backups;
