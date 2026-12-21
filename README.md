@@ -1,128 +1,113 @@
 # DIO Agent — Especialização em Cibersegurança
 
-Projeto desenvolvido a partir do [DIO Agent](https://github.com/digitalinnovationone/dio-agent), com o objetivo de especializar o agente de IA em Segurança da Informação, principalmente na análise defensiva de vulnerabilidades.
+## Sobre o projeto
 
-A proposta é transformar o agente em um mentor de cibersegurança capaz de auxiliar na identificação de possíveis falhas, compreensão de riscos e orientação de medidas corretivas, sempre priorizando o aprendizado e a utilização de ambientes autorizados.
+Este projeto foi desenvolvido como parte do desafio de especialização do DIO Agent, com o objetivo de personalizar o agente para atuar como um assistente de estudos em Segurança da Informação e análise de vulnerabilidades.
 
-## Objetivos do projeto
+A proposta foi ampliar os conhecimentos do agente, adicionar uma nova Skill e utilizar o Hermes Agent para analisar e corrigir um código Python vulnerável.
 
-- Especializar o agente em Segurança da Informação.
-- Desenvolver uma habilidade específica para análise de vulnerabilidades.
-- Ensinar conceitos de ameaças, riscos e a tríade CID.
-- Avaliar impacto, probabilidade e severidade de possíveis vulnerabilidades.
-- Orientar correções e boas práticas de segurança.
-- Aplicar os conhecimentos em um laboratório controlado.
+## Objetivos
+
+- Personalizar o DIO Agent com conhecimentos de Segurança da Informação.
+- Adicionar uma Skill voltada à análise de vulnerabilidades.
+- Identificar falhas de segurança em aplicações Python.
+- Utilizar o Hermes Agent como ferramenta de análise e correção.
+- Documentar as vulnerabilidades encontradas e as melhorias aplicadas.
 
 ## Personalizações realizadas
 
-O projeto original foi adaptado por meio de alterações nas instruções, na personalidade e na base de conhecimento do agente.
-
-### Arquivos modificados
+Foram realizadas as seguintes alterações no projeto original:
 
 | Arquivo | Modificação |
 |---|---|
-| `AGENTS.md` | Integração da nova Skill na estrutura do agente e inclusão da base de conhecimento de segurança. |
-| `agent/persona.md` | Ampliação da personalidade do agente para incluir orientações sobre Segurança da Informação. |
+| `AGENTS.md` | Inclusão da nova Skill e da base de conhecimento em segurança. |
+| `agent/persona.md` | Ampliação da persona para incluir conhecimentos de Segurança da Informação. |
+| `agent/knowledge/security-basics.md` | Novo arquivo com fundamentos de segurança, ameaças, vulnerabilidades, riscos e boas práticas. |
+| `skills/vulnerability-analysis/SKILL.md` | Criação de uma Skill para análise defensiva de vulnerabilidades. |
+| `skills/vulnerability-analysis/README.md` | Documentação da nova Skill. |
 
-### Arquivos criados
+## Skill: Análise de Vulnerabilidades
 
-| Arquivo | Finalidade |
-|---|---|
-| `agent/knowledge/security-basics.md` | Apresenta fundamentos de Segurança da Informação, vulnerabilidades, ameaças, riscos e tríade CID. |
-| `skills/vulnerability-analysis/SKILL.md` | Define o processo de análise defensiva de vulnerabilidades. |
-| `skills/vulnerability-analysis/README.md` | Documenta a finalidade e o funcionamento da nova Skill. |
+A nova Skill foi criada para orientar o agente na análise defensiva de aplicações e sistemas.
 
-## Ferramentas utilizadas
+Seu processo considera:
 
-- **Python:** desenvolvimento do laboratório para demonstração de vulnerabilidades.
-- **SQLite:** banco de dados utilizado no cenário de testes, caso aplicável.
-- **Hermes Agent:** ambiente utilizado para executar e interagir com o agente.
-- **Git e GitHub:** versionamento e documentação do projeto.
-- **Markdown:** criação das instruções e documentação.
+1. Verificar o contexto e a autorização para a análise.
+2. Compreender o funcionamento da aplicação.
+3. Identificar possíveis vulnerabilidades.
+4. Avaliar os riscos encontrados.
+5. Apresentar recomendações de correção.
+6. Explicar os conceitos envolvidos de forma didática.
 
-## Configuração do ambiente — Hermes
+## Laboratório prático — SQL Injection
 
-Para executar o projeto, utilizei o Hermes como ambiente de execução do agente.
+Nesta etapa, foi utilizado um exemplo em Python com SQLite para demonstrar uma vulnerabilidade de SQL Injection.
 
-Documentação oficial: [Hermes Agent](https://hermes-agent.nousresearch.com/docs).
+### Código original — `lab/app.py`
 
-### Etapas gerais
+O código original realizava uma consulta SQL utilizando f-strings para inserir diretamente os valores informados pelo usuário.
 
-1. Instalar o Hermes seguindo a documentação oficial.
-2. Baixar ou clonar este repositório.
-3. Abrir a pasta do projeto no Hermes.
-4. Iniciar uma conversa com o agente.
-5. Solicitar uma análise utilizando a Skill de análise de vulnerabilidades.
+Essa prática permite que entradas maliciosas alterem a estrutura da consulta SQL, podendo comprometer a autenticação e a segurança dos dados.
 
-Repositório:
+**Vulnerabilidades identificadas:**
 
-```bash
-git clone https://github.com/Emanuelllegal/dio-agent-cybersecurity.git
+- SQL Injection (CWE-89).
+- Construção insegura de consultas SQL.
+- Comparação direta de senhas, sem utilização de hash seguro.
+
+### Análise e correção com Hermes Agent
+
+O código foi analisado pelo Hermes Agent, que identificou a vulnerabilidade e apresentou uma versão corrigida, salva em `lab/app_modificado.py`.
+
+**Principais correções realizadas:**
+
+- **Consultas SQL parametrizadas:** substituição da interpolação por f-strings pelo uso de parâmetros (`?`), impedindo que entradas sejam interpretadas como parte do comando SQL.
+- **Proteção de senhas:** implementação de hash utilizando PBKDF2 com SHA-256 e salt aleatório.
+- **Comparação segura:** utilização de `hmac.compare_digest()` para verificar os hashes.
+- **Validação de entradas:** verificação dos dados recebidos antes da autenticação.
+- **Tratamento de erros:** falhas na consulta ao banco de dados resultam em acesso negado.
+
+A versão corrigida também utiliza a coluna `password_hash` no banco de dados, sendo necessário que a estrutura da tabela e os registros estejam preparados para armazenar os hashes.
+
+### Evidência da análise
+
+A imagem abaixo registra a análise realizada pelo Hermes Agent, incluindo a identificação da vulnerabilidade e as recomendações de correção.
+
+![Análise de SQL Injection realizada pelo Hermes Agent](lab/analise-sql-injection-hermes.png)
+
+### Estrutura do laboratório
+
+```text
+lab/
+├── app.py
+├── app_modificado.py
+└── analise-sql-injection-hermes.png
 ```
 
-> O Hermes funciona como o ambiente que permite ao agente acessar os arquivos e seguir as instruções do projeto.
+## Ferramentas e tecnologias
 
-## Laboratório prático — Análise de vulnerabilidade
+- Python
+- SQLite
+- Hermes Agent
+- DIO Agent
+- Git e GitHub
+- Markdown
 
-Nesta etapa, será utilizado um arquivo Python (`app.py`) para simular uma aplicação de autenticação com uma possível vulnerabilidade de SQL Injection.
+## Aprendizados
 
-O objetivo é observar como o agente identifica a falha, explica os riscos envolvidos e orienta a implementação de uma correção.
+Durante o desenvolvimento, foi possível compreender melhor como vulnerabilidades podem surgir em aplicações simples e como práticas seguras de programação ajudam a reduzir riscos.
 
-### Cenário 1 — Código com possível vulnerabilidade
-
-**Arquivo:** `lab/app.py`
-
-[INSERIR AQUI O CÓDIGO DO LABORATÓRIO]
-
-**Objetivo do teste:**
-- Apresentar o código ao agente.
-- Solicitar uma análise de segurança.
-- Observar se o agente identifica a possível SQL Injection.
-- Avaliar se ele explica o impacto e recomenda uma correção adequada.
-
-**Evidência:**
-
-[INSERIR PRINT DA ANÁLISE DO AGENTE]
-
-### Cenário 2 — Código corrigido
-
-Após a identificação da vulnerabilidade, será apresentada uma versão corrigida utilizando consultas parametrizadas.
-
-**Objetivo do teste:**
-- Apresentar a versão corrigida ao agente.
-- Solicitar uma nova análise.
-- Verificar se ele reconhece a mitigação da vulnerabilidade.
-- Avaliar se as recomendações estão coerentes com a correção realizada.
-
-**Evidência:**
-
-[INSERIR PRINT DA ANÁLISE DO CÓDIGO CORRIGIDO]
-
-## Resultados dos testes
-
-Esta seção será preenchida após a execução dos testes no Hermes.
-
-| Teste | Resultado |
-|---|---|
-| Identificação da possível SQL Injection | Pendente |
-| Avaliação de impacto e risco | Pendente |
-| Recomendação de correção | Pendente |
-| Análise da versão corrigida | Pendente |
-
-## Segurança e responsabilidade
-
-Todos os testes devem ser realizados em arquivos próprios e ambientes de laboratório controlados.
-
-O objetivo do projeto é estudar vulnerabilidades, compreender seus impactos e aprender a implementar medidas de proteção, sem direcionar atividades contra sistemas de terceiros.
+O laboratório permitiu estudar SQL Injection, consultas parametrizadas, armazenamento seguro de senhas e o uso de agentes de IA como apoio à análise de código e à identificação de problemas de segurança.
 
 ## Referências
 
-- [DIO Agent — Repositório original](https://github.com/digitalinnovationone/dio-agent)
-- [Hermes Agent — Documentação oficial](https://hermes-agent.nousresearch.com/docs)
-- [OWASP — Top 10](https://owasp.org/www-project-top-ten/)
+- [DIO Agent — Digital Innovation One](https://github.com/digitalinnovationone/dio-agent)
+- [Hermes Agent — Documentação](https://hermes-agent.nousresearch.com/docs)
+- [OWASP — SQL Injection](https://owasp.org/www-community/attacks/SQL_Injection)
+- [CWE-89 — Improper Neutralization of Special Elements used in an SQL Command](https://cwe.mitre.org/data/definitions/89.html)
 - [Python — Documentação oficial](https://docs.python.org/3/)
 - [SQLite — Documentação oficial](https://www.sqlite.org/docs.html)
 
 ---
 
-**Projeto desenvolvido como parte do desafio prático da DIO — Bootcamp Santander Cibersegurança do Zero à Prática.**
+**Projeto desenvolvido para o desafio de especialização do DIO Agent — Segurança da Informação.**
